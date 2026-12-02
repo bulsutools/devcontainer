@@ -3,7 +3,4 @@ set -e
 
 echo "🔄 postStart: environment check"
 
-# docker daemon is provided by docker-outside-of-docker when available;
-# nothing else needs starting for web projects.
-
 echo "✅ postStart ready"
