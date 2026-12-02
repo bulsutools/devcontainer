@@ -7,54 +7,30 @@
         "GitHub.vscode-pull-request-github",
         "eamodio.gitlens",
 
-        // Scripting & Tooling
-        "mads-hartmann.bash-ide-vscode",
-        "timonwong.shellcheck",
+        // Formatting & Linting
         "esbenp.prettier-vscode",
+        "biomejs.biome",
+        "dbaeumer.vscode-eslint",
+
+        // Env files & API specs
         "mikestead.dotenv",
-        "yzhang.markdown-all-in-one",
-
-        // Python & Ruff
-        "ms-python.python",
-        "ms-python.vscode-pylance",
-        "charliermarsh.ruff",
-        "ms-python.debugpy",
-        "ms-toolsai.jupyter",
-
-        // Go Development
-        "golang.go",
-
-        // C/C++ (build-essential)
-        "ms-vscode.cpptools",
-        "ms-vscode.cmake-tools",
-
-        // Web Frontend & Styling (Next/React, Tailwind, SCSS, Django)
-        "bradlc.vscode-tailwindcss",
-        "sibiraj-s.vscode-scss-formatter",
-        "batisteo.vscode-django",
-        "wholroyd.jinja",
-
-        // Databases & SQL
-        "mtxr.sqltools",
-        "mtxr.sqltools-driver-pg",
-        "mtxr.sqltools-driver-sqlite",
-        "qwtel.sqlite-viewer",
-        "randomfractalsinc.duckdb-sql-tools",
-
-        // Config Formats & API Specs
-        "tamasfe.even-better-toml",
-        "redhat.vscode-yaml",
-        "ms-azuretools.vscode-docker",
         "42crunch.vscode-openapi",
+        "redhat.vscode-yaml",
 
-        // Web Frameworks & E2E
+        // Web Frameworks
         "astro-build.astro-vscode",
         "svelte.svelte-vscode",
-        "biomejs.biome",
-        "ms-playwright.playwright"
+        "Vue.volar",
+        "bradlc.vscode-tailwindcss",
+
+        // Browser & Extension Debugging
+        "ms-vscode.js-debug",
+        "ms-playwright.playwright",
+
+        // Local services
+        "ms-azuretools.vscode-docker"
       ],
       "settings": {
-        "python.autoComplete.showAdvancedMembers": false,
         "scm.countBadge": "off",
         "terminal.integrated.defaultProfile.linux": "zsh"
       }
@@ -68,5 +44,5 @@
       "moby": false // avoids trying to install docker-ce, just gives docker CLI
     },
     "ghcr.io/devcontainers-extra/features/act:1": {}
-  },
+  }
 }

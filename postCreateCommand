@@ -6,19 +6,24 @@ echo "⚙️  postCreate: initializing workspace"
 # git safety
 git config --global --add safe.directory "$PWD"
 
-# python project
-if [ -f "pyproject.toml" ]; then
-  echo "🐍 Python project detected"
-  uv sync || true
-elif [ -f "requirements.txt" ]; then
-  echo "🐍 Python project detected"
-  uv pip install -r requirements.txt || true
-fi
-
 # node project
 if [ -f "package.json" ]; then
   echo "📦 Node project detected"
-  pnpm install || true
+  if command -v pnpm >/dev/null 2>&1; then
+    pnpm install || true
+  elif command -v bun >/dev/null 2>&1; then
+    bun install || true
+  elif command -v npm >/dev/null 2>&1; then
+    npm install || true
+  fi
+
+  # playwright browsers (e2e / extension testing)
+  if [ -f "playwright.config.ts" ] || [ -f "playwright.config.js" ]; then
+    echo "🎭 Playwright config detected"
+    (pnpm exec playwright install chromium 2>/dev/null || \
+     bunx playwright install chromium 2>/dev/null || \
+     npx playwright install chromium) || true
+  fi
 fi
 
 # pre-commit

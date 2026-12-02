@@ -3,14 +3,7 @@ set -e
 
 echo "🔄 postStart: environment check"
 
-# PostgreSQL (only if initialized cluster exists)
-if command -v pg_ctlcluster >/dev/null 2>&1; then
-    if ls /etc/postgresql/*/main >/dev/null 2>&1; then
-        echo "🐘 PostgreSQL detected (cluster exists)"
-        sudo service postgresql start || true
-    else
-        echo "🐘 PostgreSQL installed but not initialized (skipping start)"
-    fi
-fi
+# docker daemon is provided by docker-outside-of-docker when available;
+# nothing else needs starting for web projects.
 
 echo "✅ postStart ready"
